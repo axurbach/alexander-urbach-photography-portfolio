@@ -1,0 +1,11 @@
+{
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.insertSpaces": false,
+	"editor.tabSize": 4,
+	"files.eol": "\n",
+	"files.insertFinalNewline": true,
+	"search.exclude": { "images": true, "node_modules": true },
+	"liveServer.settings.donotShowInfoMsg": true,
+	"liveServer.settings.ignoreFiles": [".vscode/**", "scripts/**", "README.md"]
+}
