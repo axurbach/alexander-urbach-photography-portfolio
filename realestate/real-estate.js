@@ -15,7 +15,7 @@ const comparisonIntroDuration = 1600;
 const scrollLayoutQuery = window.matchMedia("(max-width: 1024px)");
 const comparisonFrames = new Map();
 let activeSlide = 0;
-let isFirstPageLoad = true;
+let isFirstPageLoad = Boolean(slides[0].querySelector(".re-compare"));
 
 // "||" in a data-description starts a new paragraph.
 function formatDescription(text) {
