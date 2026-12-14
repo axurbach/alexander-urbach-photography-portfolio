@@ -2,7 +2,7 @@
 	--re-accent: #004c86;
 	--re-page-inline-padding: clamp(24px, 6.3vw, 64px);
 	--re-page-block-padding: clamp(24px, 3.4vw, 40px);
-	--re-sidebar-content-width: 220px;
+	--re-sidebar-content-width: clamp(220px, 18vw, 260px);
 	position: relative;
 	isolation: isolate;
 	background: #ffffff;
@@ -427,6 +427,11 @@
 .re-pricing-tier-featured ul {
 	border-top-color: rgb(255 255 255 / 28%);
 }
+.re-pricing-note {
+	color: #8a8a8a;
+	font-size: 13px;
+	line-height: 1.4;
+}
 .re-gallery-arrow {
 	z-index: 1;
 	display: grid;
@@ -462,9 +467,12 @@
 	grid-row: 1;
 }
 @media (min-width: 1025px) {
-	/* Flexible rows sit between the sidebar sections and hold the dividers. */
+	/* Flexible rows sit between the sidebar sections and hold the dividers;
+	   the minimum keeps sections from touching when the screen is short. */
 	.re-left-rail {
-		grid-template-rows: auto 1fr auto 1fr auto 1fr auto;
+		grid-template-rows:
+			auto minmax(16px, 1fr) auto minmax(16px, 1fr) auto minmax(16px, 1fr)
+			auto;
 		align-content: stretch;
 	}
 	.re-left-rail::before {
@@ -491,6 +499,38 @@
 		grid-row: 7;
 	}
 }
+/* Short desktop and laptop screens: use spare width for the sidebar and
+   compact it step by step so it fits without scrolling the page. */
+@media (min-width: 1025px) and (max-height: 920px) {
+	.re-page {
+		--re-sidebar-content-width: clamp(220px, 24vw, 320px);
+	}
+	.re-brand-mark {
+		width: 56px;
+		height: 56px;
+		font-size: 23px;
+	}
+	.re-sidebar-slide-info {
+		min-height: 270px;
+	}
+	.re-sidebar-slide-navigation {
+		flex-direction: row;
+	}
+	.re-sidebar-cta-button {
+		min-height: 40px;
+	}
+}
+@media (min-width: 1025px) and (max-height: 780px) {
+	.re-sidebar-cta-text,
+	.re-sidebar-copyright {
+		display: none;
+	}
+}
+@media (min-width: 1025px) and (max-height: 680px) {
+	.re-brand-mark {
+		display: none;
+	}
+}
 .re-menu-toggle,
 .re-sidebar-menu-location,
 .re-slide-caption,
@@ -498,6 +538,9 @@
 	display: none;
 }
 @media (max-width: 1024px) {
+	.re-pricing-note {
+		display: none;
+	}
 	/* The rail, content and gallery wrappers dissolve so every piece becomes a
 	   direct grid item of .re-page and can be reordered for small screens. */
 	.re-left-rail,
@@ -805,7 +848,8 @@
 	.re-pricing-price {
 		grid-column: 2;
 		grid-row: 1 / span 2;
-		font-size: 48px;
+		align-self: start;
+		font-size: 36px;
 	}
 	.re-pricing-tier-featured {
 		background: none;
